@@ -7,6 +7,7 @@ import { useAuth } from '../../../lib/auth';
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const { login, loading } = useAuth();
 
@@ -70,14 +71,24 @@ export default function LoginPage() {
 
           <div className="form-group" style={{ marginBottom: '24px' }}>
             <label className="form-label" htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              className="form-input"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <div className="password-input-wrapper">
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                className="form-input"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button
+                type="button"
+                className="password-toggle-btn"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? '🙈' : '👁️'}
+              </button>
+            </div>
           </div>
 
           <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
@@ -87,7 +98,7 @@ export default function LoginPage() {
 
         <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
           <p>
-            Can’t get in? <span className="text-gradient-cyan" style={{ cursor: 'pointer', fontWeight: 500 }}>Let’s fix that quickly.</span>
+            Can’t get in? <Link href="/forgot-password" className="text-gradient-cyan" style={{ fontWeight: 500 }}>Let’s fix that quickly.</Link>
           </p>
           <p style={{ marginTop: '12px' }}>
             New to Fitmode? <Link href="/register" className="text-gradient-cyan" style={{ fontWeight: 600 }}>Create an account</Link>

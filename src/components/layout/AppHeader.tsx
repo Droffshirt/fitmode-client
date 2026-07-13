@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { useAuth } from '../../lib/auth';
 
 interface AppHeaderProps {
@@ -22,7 +23,17 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ streak = 0 }) => {
         zIndex: 10
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <Link
+        href={user?.role === 'COACH' || user?.role === 'ADMIN' ? '/clients' : '/dashboard'}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          textDecoration: 'none',
+          color: 'inherit',
+          cursor: 'pointer'
+        }}
+      >
         <div style={{
           width: '28px',
           height: '28px',
@@ -32,7 +43,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ streak = 0 }) => {
         <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.25rem', letterSpacing: '-0.02em' }}>
           FIT<span className="text-gradient-cyan">MODE</span>
         </span>
-      </div>
+      </Link>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         {streak > 0 && (

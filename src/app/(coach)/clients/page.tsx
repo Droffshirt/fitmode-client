@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api } from '../../../lib/api';
 import AppHeader from '../../../components/layout/AppHeader';
+import BottomNav from '../../../components/layout/BottomNav';
 
 interface Client {
   id: string;
@@ -86,7 +87,7 @@ export default function ClientsRosterPage() {
   }
 
   return (
-    <div className="container animate-fade-in" style={{ paddingBottom: '30px' }}>
+    <div className="container animate-fade-in" style={{ paddingBottom: '90px' }}>
       <div className="glow pulsing-glow" style={{ top: '10%', right: '10%', background: 'radial-gradient(circle, rgba(168,85,247,0.1) 0%, transparent 70%)' }}></div>
 
       <AppHeader />
@@ -191,6 +192,8 @@ export default function ClientsRosterPage() {
           )}
         </div>
       </main>
+
+      <BottomNav />
     </div>
   );
 }

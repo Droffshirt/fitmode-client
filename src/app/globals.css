@@ -223,3 +223,36 @@ a {
 .pulsing-glow {
   animation: pulse-glow 3s infinite ease-in-out;
 }
+
+/* Password Visibility Toggle */
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input-wrapper .form-input {
+  padding-right: 48px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  font-size: 1.1rem;
+  transition: var(--transition);
+  user-select: none;
+}
+
+.password-toggle-btn:hover {
+  color: var(--text);
+}
+
